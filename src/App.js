@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import Header from "./components/Header";
+import List from "./components/List";
+import { Box } from "@mui/material";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import UpdateEmp from "./components/UpdateEmp";
+import { AddEmp } from "./components/AddEmp";
 
-function App() {
+const App = () => {
+  const [singleEmp, setSingleEmp] = useState();
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Box>
+      <Header />
+      <Router>
+        <Routes>
+          <Route path="/addemp" element={<AddEmp />} />
+          <Route path="/" element={<List setSingleEmp={setSingleEmp} />} />
+          <Route
+            path="/update/:empid"
+            element={<UpdateEmp singleEmp={singleEmp} />}
+          />
+        </Routes>
+      </Router>
+    </Box>
   );
-}
+};
 
 export default App;
